@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Principal - Login e Cadastro</title>
+    <link rel="stylesheet" href="/css/global.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Menu Lateral -->
+        <div class="sidebar">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/SENAI_logo_2024.png" alt="Logo SENAI" class="logo">
+            <h1>Bem-vindo!</h1>
+            <nav>
+                <ul>
+                    <li><a href="#login" class="active">Login</a></li>
+                    <li><a href="#cadastro">Cadastro</a></li>
+                    <li><a href="#recuperar-senha">Recuperar Senha</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Conteúdo Principal -->
+        <div class="content">
+            <section id="login">
+                <h2>Login</h2>
+                <form action="/" method="POST">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" required>
+                    
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" name="senha" required>
+                    
+                    <button type="submit">Entrar</button>
+                </form>
+            </section>
+
+            <section id="cadastro" class="hidden">
+                <h2>Cadastro</h2>
+                <form action="/cadastrar" method="POST">
+                    <label for="nome">Nome Completo</label>
+                    <input type="text" id="nome" name="nome" required>
+                    
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" required>
+                    
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" name="senha" required>
+                    
+                    <button type="submit">Cadastrar</button>
+                </form>
+            </section>
+
+            <section id="recuperar-senha" class="hidden">
+                <h2>Recuperação de Senha</h2>
+                <form action="/recuperar-senha" method="POST">
+                    <label for="email-recuperacao">E-mail</label>
+                    <input type="email" id="email-recuperacao" name="email" required>
+                    
+                    <button type="submit">Recuperar Senha</button>
+                </form>
+            </section>            
+        </div>
+    </div>
+
+    <script>
+        // Alterar entre as seções de Login e Cadastro
+        const loginLink = document.querySelector('a[href="#login"]');
+        const cadastroLink = document.querySelector('a[href="#cadastro"]');
+        const recuperarLink = document.querySelector('a[href="#recuperar-senha"]');
+
+        const loginSection = document.getElementById('login');
+        const cadastroSection = document.getElementById('cadastro');
+        const recuperarSection = document.getElementById('recuperar-senha')
+
+        loginLink.addEventListener('click', () => {
+            loginSection.classList.remove('hidden');
+            cadastroSection.classList.add('hidden');
+            recuperarSection.classList.add('hidden');
+            loginLink.classList.add('active');
+            cadastroLink.classList.remove('active');
+            recuperarLink.classList.remove('active');
+        });
+
+        cadastroLink.addEventListener('click', () => {
+            loginSection.classList.add('hidden');
+            recuperarSection.classList.add('hidden');
+            cadastroSection.classList.remove('hidden');
+            cadastroLink.classList.add('active');
+            loginLink.classList.remove('active');
+            recuperarLink.classList.remove('active');
+        });
+
+        recuperarLink.addEventListener('click', () => {
+            loginSection.classList.add('hidden');
+            recuperarSection.classList.remove('hidden');
+            cadastroSection.classList.add('hidden');
+            cadastroLink.classList.remove('active');
+            loginLink.classList.remove('active');
+            recuperarLink.classList.add('active');
+        })
+    </script>
+</body>
+</html>

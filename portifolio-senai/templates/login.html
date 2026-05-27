@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='/css/global.css')}}">
+</head>
+<body>
+    <!-- Container Principal -->
+    <div id="login">
+        <form class="login-container" action="/" method="post">
+            <h2>Login</h2>
+            <div class="form-group">
+                <label for="email">Usuário</label>
+                <input type="text" name="email" placeholder="Digite seu nome de usuário" required>
+            </div>
+            <div class="form-group">
+                <label for="senha">Senha</label>
+                <input type="password" name="senha" placeholder="Digite sua senha" required>
+            </div>
+            <button type="submit">Entrar</button>
+            <p><a href="/reset-senha">Esqueceu sua senha?</a></p>
+            <p><a href="/add">Não tem uma conta? Cadastre-se</a></p>
+        </form>
+    </div>
+
+    <!-- Estilo Inline -->
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #e91e63, #9b4d97, #673ab7);
+            font-family: 'Roboto', sans-serif;
+        }
+
+        #login {
+            background-color: #ffffff9e;
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .login-container h2 {
+            font-size: 2rem;
+            color: #9b4d97;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            text-align: left;
+        }
+
+        .form-group label {
+            font-size: 1rem;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            padding: 12px;
+            width: 100%;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            color: #333;
+            background-color: #ffffff9e;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            border-color: #9b4d97;
+            box-shadow: 0 0 8px rgba(155, 77, 151, 0.4);
+        }
+
+        button {
+            padding: 12px;
+            background-color: #9b4d97;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #e91e63;
+            transform: translateY(-2px);
+        }
+
+        p {
+            text-align: center;
+            margin-top: 15px;
+            color: #555;
+        }
+
+        p a {
+            color: #9b4d97;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        p a:hover {
+            color: #e91e63;
+        }
+    </style>
+
+    <script>
+        // Função para obter o valor do query parameter 'e'
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        // Verificar se o parâmetro 'e' está presente na URL
+        document.addEventListener('DOMContentLoaded', function () {
+            const erro = getQueryParam('e');
+            if (erro === '1') {
+                alert('Erro: Credenciais inválidas. Por favor, tente novamente.');
+            }
+        });
+    </script>
+</body>
+</html>

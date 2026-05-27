@@ -1,0 +1,43 @@
+<!-- negociacao_listar.ejs -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Negociações</title>
+    <link rel="stylesheet" href="/css/main.css"> <!-- Vínculo com o arquivo de estilos -->
+</head>
+<body>
+    <h1>Lista de Negociações</h1>
+    <a href="/menu" style="margin-bottom: 15px; display: block;">Voltar</a>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Proposta</th>
+                <th>Cliente</th>
+                <th>Descrição</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% negociacoes.forEach(function(negociacao) { %>
+                <tr>
+                    <td><%= negociacao.id %></td>
+                    <td><%= negociacao.proposta %></td>
+                    <td><%= negociacao.cliente %></td>
+                    <td><%= negociacao.descricao %></td>
+                    <td><%= negociacao.status %></td>
+                    <td>
+                        <a href="/negociacao/editar/<%= negociacao.id %>" class="btn">Editar</a>
+                        <form action="/negociacao/excluir/<%= negociacao.id %>" method="POST" style="display:inline;">
+                            <button type="submit">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+            <% }); %>
+        </tbody>
+    </table>
+</body>
+</html>

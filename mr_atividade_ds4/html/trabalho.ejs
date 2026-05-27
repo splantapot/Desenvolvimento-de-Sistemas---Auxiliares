@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão Financeira</title>
+    <style>
+        /* Estilos básicos */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url(https://senseboard.com.br/wp-content/uploads/2023/08/plataforma-de-gestao-financeira-senseboard-libelle-marketing-digital-scaled.jpeg);
+            background-position: center;
+            background-size: cover;
+            color: #333;
+            transition: all 120ms;
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 1em 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #333;
+            padding: 0.5em 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5em 1em;
+            margin: 0 0.3em;
+            transition: background-color 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #4CAF50;
+            border-radius: 5px;
+        }
+
+        section {
+            display: none;
+            padding: 1em 2em;
+            margin: 1em auto;
+            width: 90%;
+            max-width: 600px;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        section.active {
+            display: block;
+        }
+
+        h2 {
+            color: #4CAF50;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin-top: 0.5em;
+            color: #555;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        input[type="date"],
+        button.add-catg,
+        select {
+            width: 100%;
+            padding: 0.5em;
+            margin: 0.5em 0 1em 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        form a {
+            margin-top: 10px;
+        }
+        form a:hover {
+            text-decoration: underline;
+            color: blue;
+        }
+
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 0.7em 1.2em;
+            text-align: center;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            width: 100%;
+            margin-top: 0.5em;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1em;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+
+        th, td {
+            padding: 0.8em;
+            text-align: left;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        /* Estilos para alertas */
+        .alert {
+            padding: 0.8em;
+            margin: 1em 0;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .alert.success {
+            background-color: #dff0d8;
+            color: #3c763d;
+            border: 1px solid #d6e9c6;
+        }
+
+        .alert.error {
+            background-color: #f2dede;
+            color: #a94442;
+            border: 1px solid #ebccd1;
+        }
+
+        /* Estilos de responsividade */
+        @media (max-width: 768px) {
+            nav a {
+                padding: 0.4em;
+            }
+            section {
+                width: 100%;
+                padding: 1em;
+            }
+        }
+
+        button.add-catg {
+            background-color: white;
+            color: #333;
+            padding: 0.7em 1.2em;
+            text-align: center;
+            font-size: 1em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            width: 100%;
+            margin-top: 0.5em;
+        }
+
+        button.add-catg:hover {
+            background-color: #d6d6d6;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Sistema de Gestão Financeira</h1>
+</header>
+
+<nav>
+    <a href="#" onclick="showSection('dashboard')">Painel</a>
+    <a href="#" onclick="showSection('cadastroTransacao')">Cadastrar Transação</a>
+    <a href="#" onclick="showSection('listarTransacoes')">Transações</a>
+    <a href="#" onclick="showSection('relatorios')">Relatórios</a>
+    <a href="#" onclick="logout()">Sair</a>
+</nav>
+
+<!-- Tela de Login -->
+<section id="login" class="active">
+    <h2>Login</h2>
+    <form action="/" method="post">
+        <label for="email">Email:</label>
+        <input type="text" id="email" name="email" required>
+        
+        <label for="password">Senha:</label>
+        <input type="password" id="password" name="password" required>
+        
+        <button type="submit">Entrar</button>
+        <a onclick="showSection('cadastroUsuario')">Não possui cadastro? Cadastre-se aqui!</a>
+    </form>
+</section>
+
+<!-- Cadastro de Usuário -->
+<section id="cadastroUsuario">
+    <h2>Cadastro de Usuario</h2>
+    <form action="/cadastrar" method="post">
+        <label for="nome">Nome:</label>
+        <input type="text" name="nome" required>
+        
+        <label for="email">Email:</label>
+        <input type="email" name="email" required>
+        
+        <label for="senha">Senha:</label>
+        <input type="password" name="senha" required>
+
+        <button type="submit">Cadastrar</button>
+        <a oncl ick="showSection('login')">Entre por aqui!</a>
+    </form>
+</section>
+
+<!-- Painel do Usuário -->
+<section id="dashboard">
+    <h2>Painel do Usuário</h2>
+    <p>Saldo Total: R$ <span id="saldo">0.00</span></p>
+    <p>Bem-vindo ao seu painel! Escolha uma ação no menu acima.</p>
+</section>
+
+<!-- Form de exclusão -->
+<form id="form-excluir" action="/excluir" method="post">
+    <input name="id" type="hidden" value="">
+</form>
+
+<!-- Cadastro de Categoria (hidden) -->
+<form id="form-cadastrarCategoria" action="/cadastrarCategoria" method="post">
+    <input id="input-descricaoCategoria" name="descricao" type="hidden" value="">
+</form>
+
+<!-- Cadastro de Transação -->
+<section id="cadastroTransacao">
+    <h2>Cadastro de Transação</h2>
+    <form action="/cadastrarTransacao" method="post">
+        <label for="descricao">Descrição:</label>
+        <input type="text" id="descricao-transacao" name="descricao" required>
+        
+        <label for="valor">Valor:</label>
+        <input type="number" step="0.01" id="valor-transacao" name="valor" required>
+        
+        <label for="data">Data:</label>
+        <input type="date" id="data-transacao" name="data" required>
+        
+        <label for="categoria">Categoria:</label>
+        <select id="categoria-select" name="categoria_id" onchange="boxCategoria()" required>
+            <option class="optionDefault" value="" disabled selected>Selecione uma opção</option>
+            <option class="optionAdd" value="ADD-CATEGORIA">Adicionar uma categoria.</option>
+        </select>
+
+        <input type="hidden" id="operation-transacao" name="operation" value="0">
+        
+        <button type="submit">Salvar Transação</button>
+    </form>
+</section>
+
+<!-- Listar Transações -->
+<section id="listarTransacoes">
+    <h2>Lista de Transações</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Descrição</th>
+                <th>Valor</th>
+                <th>Data</th>
+                <th>Categoria</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody id="table-transacoes">
+        </tbody>
+    </table>
+</section>
+
+<!-- Relatórios -->
+<section id="relatorios">
+    <h2>Gerar Relatório</h2>
+    <form action="/gerar-relatorio" method="post">
+        <label for="data_inicio">De: (data inicial)</label>
+        <input type="date" id="data_inicio" name="data_inicio" required>
+        <label for="data_fim">Até: (data final)</label>
+        <input type="date" id="data_fim" name="data_fim" required>
+        <button type="submit">Gerar Relatório</button>
+    </form>
+</section>
+
+    <script>
+        const urlParam = new URLSearchParams(window.location.search);
+        const section = urlParam.get("section");
+        const error = Number(urlParam.get('e'))
+        const success = Number(urlParam.get("s"));
+        
+        switch (error) {
+            case 1:
+                alert('Credenciais inválidas!');
+            break;  
+        }
+
+        switch (success) {
+            case 1:
+                alert('Usuário cadastrado com sucesso!');
+            break;  
+            case 2:
+                alert('Transação cadastrada com sucesso!');
+            break;  
+            case 3:
+                alert('Transação editada com sucesso!');
+            break;  
+        }
+
+        if (section) {
+            showSection(section);
+        }
+
+        const usuario = JSON.parse('<%- JSON.stringify(typeof usuario !== "undefined" ? usuario : null) %>');
+        const categorias = JSON.parse('<%- JSON.stringify(typeof categorias !== "undefined" ? categorias : null) %>');
+        const transacoes = JSON.parse('<%- JSON.stringify(typeof transacoes !== "undefined" ? transacoes : null) %>');
+        console.log(transacoes);
+        
+        if (usuario) {
+            showSection('dashboard'); //login
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('section').forEach(section => section.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+
+            if (sectionId === 'login') {
+                document.querySelector('nav').style.display = 'none';
+            } else {
+                document.querySelector('nav').style.display = 'flex';
+            }
+        }
+
+        function logout() {
+            alert("Você saiu do sistema!");
+            showSection('login');
+        }
+
+        function addCategoria() {
+            const nome = prompt("Insira o nome da categoria a cadastrar:");
+            if (nome) {
+                const form = document.getElementById("form-cadastrarCategoria");
+                const input = document.getElementById("input-descricaoCategoria");
+                input.value = nome;
+                form.submit();
+            } else {
+                alert('Categoria não cadastrada: nenhum nome foi indicado.');
+            }
+        }
+
+        function boxCategoria() {
+            const box = document.getElementById("categoria-select");
+            const check = "ADD-CATEGORIA";
+            if (box.value == check) {
+                addCategoria();
+                box.value = "";
+            }
+        }
+
+        function carregarCategorias(categorias = []) {
+            const box = document.getElementById("categoria-select");
+            const dfOption = box.querySelector('.optionDefault');
+            const addOption = box.querySelector('.optionAdd');
+
+            dfOption.remove();
+            addOption.remove();
+
+            box.innerHTML = '';
+            if (categorias) {
+                for (const categoria of categorias) {
+                    const newOption = document.createElement('option');
+                    newOption.innerHTML = categoria.descricao;
+                    newOption.value = categoria.id;
+    
+                    box.appendChild(newOption);
+                }
+            }
+            box.prepend(dfOption);
+            box.appendChild(addOption);
+        }
+        carregarCategorias(categorias);
+
+        function carregarTransacoes(transacoes = []) {
+            const tbody = document.getElementById('table-transacoes');
+
+            // Limpa o conteúdo atual do tbody
+            tbody.innerHTML = '';
+
+            // Itera pelo array de transações e cria uma linha para cada uma
+            transacoes.forEach(transacao => {
+                const tr = document.createElement('tr');
+
+                // Coluna Descrição
+                const descricaoTd = document.createElement('td');
+                descricaoTd.textContent = transacao.descricao;
+                tr.appendChild(descricaoTd);
+
+                // Coluna Valor
+                const valorTd = document.createElement('td');
+                valorTd.textContent = `R$ ${transacao.valor.toFixed(2)}`; // Formata para moeda
+                tr.appendChild(valorTd);
+
+                // Coluna Data
+                const dataTd = document.createElement('td');
+                dataTd.textContent = transacao.data;
+                tr.appendChild(dataTd);
+
+                // Coluna Categoria
+                const categoriaTd = document.createElement('td');
+                categoriaTd.textContent = categorias[transacao.categoria_id-1].descricao || 'Sem categoria'; // Exibe a categoria ou "Sem categoria"
+                tr.appendChild(categoriaTd);
+
+                // Coluna Ações (Exemplo com botão de editar e excluir)
+                const acoesTd = document.createElement('td');
+                const editarBtn = document.createElement('button');
+                editarBtn.textContent = 'Editar';
+                editarBtn.onclick = () => editarTransacao(transacao.id); // Função de edição
+
+                const excluirBtn = document.createElement('button');
+                excluirBtn.textContent = 'Excluir';
+                excluirBtn.onclick = () => excluirTransacao(transacao.id); // Função de exclusão
+
+                acoesTd.appendChild(editarBtn);
+                acoesTd.appendChild(excluirBtn);
+                tr.appendChild(acoesTd);
+
+                // Adiciona a linha ao tbody
+                tbody.appendChild(tr);
+            });
+        }
+        if (usuario) {
+            carregarTransacoes(transacoes);
+        }
+
+        // Função para editar a transação
+        function editarTransacao(id) {
+            // Encontra a transação pelo ID no array 'transacoes'
+            const transacao = transacoes.find(t => t.id === id);
+
+            if (transacao) {
+                // Preenche os campos do formulário com os dados da transação
+                document.getElementById("descricao-transacao").value = transacao.descricao;
+                document.getElementById("valor-transacao").value = transacao.valor;
+                document.getElementById("data-transacao").value = transacao.data;
+                document.getElementById("categoria-select").value = categorias[transacao.categoria_id-1].id || '';
+                document.getElementById('operation-transacao').value = id;
+
+                // Exibe a seção de cadastro para edição
+                showSection('cadastroTransacao');
+            } else {
+                console.error(`Transação com ID ${id} não encontrada.`);
+            }
+        }
+
+        function excluirTransacao(id) {
+            if (confirm('Deseja realmente excluir esta transação?')) {
+                const form = document.getElementById('form-excluir');
+                form.action = '/excluirTransacao';
+                const input_id = form.querySelector('[name="id"]');
+                input_id.value = id;
+                form.submit();
+            }
+        }
+    </script>
+</body>
+</html>

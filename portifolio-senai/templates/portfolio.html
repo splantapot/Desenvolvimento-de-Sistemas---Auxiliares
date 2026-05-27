@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Portfólio</title>
+    <link rel="stylesheet" href="{{url_for('static', filename='/css/portfolio.css')}}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <a href="#home">Página Inicial</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#contato">Contato</a>
+        <a href="/logout">Sair</a>
+    </header>
+    
+    <section id="home">
+        <div class="container">
+            <h1>Olá, sou Clara Linda</h1>
+            <p>Eu sou o <strong>amor da vida</strong> do João Victor!!</p>
+        </div>
+    </section>
+    <div id="home-shape"></div>
+
+    <section id="sobre">
+        <div class="img-box">
+            <h3>S O B R E</h3>
+            <h5>Quem sou?</h5>
+            <img alt="Foto da maria" src="/static/images/maria.jpeg">
+        </div>
+        <div class="sobre-box">
+            <h2>Sobre Mim</h2>
+            <p>Sou um desenvolvedor apaixonado por tecnologia e inovação. Trabalho com as mais diversas tecnologias e adoro aprender novas habilidades. Tenho experiência em [listar tecnologias ou áreas de atuação].</p>
+        </div>
+    </section>
+    <div id="sobre-shape"></div>
+
+    <section id="habilidades">
+        <div class="habilidades-container">
+            <h2>Habilidades</h2>
+            <div class="habilidades-grid">
+                <div class="habilidade-card">
+                    <img src="https://em-content.zobj.net/source/google/412/red-heart_2764-fe0f.png" alt="Habilidade 1" class="card-img-h">
+                    <div class="card-content-hab">
+                        <h3>Cooperação</h3>
+                    </div>
+                </div>
+                <div class="habilidade-card">
+                    <img src="imagem-habilidade1.jpg" alt="Habilidade 1" class="card-img-h">
+                    <div class="card-content-hab">
+                        <h3>Habilidade 1</h3>
+                    </div>
+                </div>
+                <div class="habilidade-card">
+                    <img src="imagem-habilidade1.jpg" alt="Habilidade 1" class="card-img-h">
+                    <div class="card-content-hab">
+                        <h3>Habilidade 1</h3>
+                    </div>
+                </div>
+                <div class="habilidade-card">
+                    <img src="imagem-habilidade1.jpg" alt="Habilidade 1" class="card-img-h">
+                    <div class="card-content-hab">
+                        <h3>Habilidade 1</h3>
+                    </div>
+                </div>
+                <div class="habilidade-card">
+                    <img src="imagem-habilidade1.jpg" alt="Habilidade 1" class="card-img-h">
+                    <div class="card-content-hab">
+                        <h3>Habilidade 1</h3>
+                    </div>
+                </div>
+                <div class="habilidade-card">
+                    <img src="imagem-habilidade1.jpg" alt="Habilidade 1" class="card-img-h">
+                    <div class="card-content-hab">
+                        <h3>Habilidade 1</h3>
+                    </div>
+                </div>
+                <div class="habilidade-card">
+                    <img src="imagem-habilidade1.jpg" alt="Habilidade 1" class="card-img-h">
+                    <div class="card-content-hab">
+                        <h3>Habilidade 1</h3>
+                    </div>
+                </div>
+                <div class="habilidade-card">
+                    <img src="imagem-habilidade1.jpg" alt="Habilidade 1" class="card-img-h">
+                    <div class="card-content-hab">
+                        <h3>Habilidade 1</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>    
+    <div id="hab-shape"></div>
+
+    <section id="projetos">
+        <div class="projetos-container">
+            <h2>Projetos</h2>
+            <div class="projeto">
+                <div class="card">
+                    <img src="" alt="Projeto 1" class="card-img">
+                    <div class="card-content">
+                        <h3>Projeto 1</h3>
+                        <p>Descrição do projeto 1. Tecnologias utilizadas: HTML, CSS, JavaScript.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="/static/images/maria.jpeg" alt="Projeto 1" class="card-img">
+                    <div class="card-content">
+                        <h3>Projeto 1</h3>
+                        <p>Descrição do projeto 1. Tecnologias utilizadas: HTML, CSS, JavaScript.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="imagem-do-projeto.jpg" alt="Projeto 1" class="card-img">
+                    <div class="card-content">
+                        <h3>Projeto 1</h3>
+                        <p>Descrição do projeto 1. Tecnologias utilizadas: HTML, CSS, JavaScript.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="imagem-do-projeto.jpg" alt="Projeto 1" class="card-img">
+                    <div class="card-content">
+                        <h3>Projeto 1</h3>
+                        <p>Descrição do projeto 1. Tecnologias utilizadas: HTML, CSS, JavaScript.</p>
+                    </div>
+                </div>
+            </div>
+        </div>        
+    </section>
+    <div id="projetos-shape"></div>
+
+    <section id="contato">
+        <div class="container">
+            <h2>Entre em Contato</h2>
+            <form id="contato-form" action="/send-email" method="post">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" name="name" required>
+
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="mensagem">Mensagem:</label>
+                <textarea id="mensagem" name="message" required></textarea>
+
+                <button type="submit">Enviar</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <a href="/link_instagram" target="_blank">Confira meu instagram</a>
+            <p>&copy; 2024 Maria Clara. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById("email-form").addEventListener("submit", function(event) {
+        event.preventDefault();
+        
+        const formData = new FormData(this);
+        const data = {
+            subject: "Mensagem de " + formData.get("name"),
+            to_email: formData.get("email"),
+            message: formData.get("message")
+        };
+
+        fetch("http://127.0.0.1:5000/send-email", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json" // Certifique-se de que o Content-Type é application/json
+            },
+            body: JSON.stringify(data) // Envia o conteúdo no formato JSON
+        })
+        .then(response => response.json())
+        .then(data => {
+            alert(data.message || data.error);
+        })
+        .catch(error => {
+            alert("Erro ao enviar e-mail.");
+        });
+    });
+
+        </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Proposta</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-box canExpand">
+            <a href="/propostas/listar">Voltar</a>
+            <h2>Editar Proposta</h2>
+            <form action="/proposta/editar/<%= proposta.id %>" method="POST">
+                <!-- Título da proposta -->
+                <div class="textbox">
+                    <input type="text" name="titulo" value="<%= proposta.titulo %>" placeholder="Título da Proposta" required>
+                </div>
+
+                <!-- Descrição da proposta -->
+                <div class="textbox">
+                    <textarea name="descricao" placeholder="Descrição da Proposta" required><%= proposta.descricao %></textarea>
+                </div>
+
+                <!-- Valor da proposta -->
+                <div class="textbox">
+                    <input type="number" name="valor" value="<%= proposta.valor %>" placeholder="Valor da Proposta" required>
+                </div>
+
+                <!-- Status da proposta -->
+                <div class="textbox">
+                    <select name="status_id" required>
+                        <% status.forEach(function(s) { %>
+                            <option value="<%= s.id %>" <%= s.id === proposta.status_id ? 'selected' : '' %>><%= s.nome %></option>
+                        <% }); %>
+                    </select>
+                </div>
+
+                <!-- Botão de envio -->
+                <div class="textbox">
+                    <button type="submit" class="btn">Atualizar Proposta</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

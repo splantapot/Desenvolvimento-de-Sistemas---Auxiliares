@@ -1,0 +1,184 @@
+/* Reset básico */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Container principal */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Cabeçalho */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #eee;
+}
+
+h2 {
+    font-size: 24px;
+    color: #007bff;
+}
+
+/* Botões de navegação */
+.button-group {
+    display: flex;
+    gap: 10px;
+}
+
+.logout, .back, .toggle-view, .toggle-cad {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.logout {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.back {
+    background-color: #007bff;
+    color: #fff;
+}
+
+.toggle-view, .toggle-cad {
+    background-color: #6c757d;
+    color: #fff;
+}
+
+.logout:hover {
+    background-color: #c82333;
+}
+
+.back:hover {
+    background-color: #0056b3;
+}
+
+.toggle-view:hover, .toggle-cad:hover {
+    background-color: #5a6268;
+}
+
+/* Seções do formulário */
+.form-section, .project-list-section, .task-list-section {
+    margin-top: 20px;
+}
+
+.form-section form, .project-list-section form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="submit"] {
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+input[type="submit"] {
+    background-color: #007bff;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+input[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+/* Cards de Projetos e Tarefas */
+
+.project-card, .task-card {
+    padding: 15px;
+    margin: 10px 0;
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    transition: box-shadow 0.3s ease;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2); /* Sombra mais intensa */
+}
+
+.project-card:hover, .task-card:hover {
+    box-shadow: 0px 12px 24px rgba(0, 0, 0, 0.3); /* Sombra ainda mais forte */
+}
+
+/* Botões de ação nos cards */
+.project-card button, .task-card button {
+    margin-top: 10px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.project-card button.g, .task-card button.g {
+    background-color: #28a745;
+    color: white;
+}
+
+.project-card button.r, .task-card button.r {
+    background-color: #dc3545;
+    color: white;
+}
+
+.project-card button.b {
+    background-color: #007bff;
+    color: white;
+}
+
+.project-card button:hover, .task-card button:hover {
+    opacity: 0.9;
+}
+
+/* Botão de exibição em lista e cadastro */
+.view-cad-toggle {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.view-cad-toggle button {
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    background-color: #6c757d;
+    transition: background-color 0.3s ease;
+}
+
+.view-cad-toggle button:hover {
+    background-color: #5a6268;
+}
+
+.s2 {
+    border: 5px solid rgba(100,255,100,0.4);
+}

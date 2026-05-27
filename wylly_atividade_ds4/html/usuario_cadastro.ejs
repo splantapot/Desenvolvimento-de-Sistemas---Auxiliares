@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Usuário</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-box">
+            <h2>Cadastro de Usuário</h2>
+            <form action="/cadastro" method="POST">
+                <!-- Campo para nome -->
+                <div class="textbox">
+                    <input type="text" name="nome" placeholder="Nome Completo" required>
+                </div>
+
+                <!-- Campo para email -->
+                <div class="textbox">
+                    <input type="email" name="email" placeholder="Email" required>
+                </div>
+
+                <!-- Campo para senha -->
+                <div class="textbox">
+                    <input type="password" name="senha" placeholder="Senha" required>
+                </div>
+
+                <!-- Campo para confirmar a senha -->
+                <div class="textbox">
+                    <input type="password" name="confirmar_senha" placeholder="Confirmar Senha" required>
+                </div>
+
+                <!-- Botão de envio -->
+                <button type="submit" class="btn">Cadastrar</button>
+
+                <!-- Link para login caso o usuário já tenha conta -->
+                <div class="footer">
+                    <p>Já tem uma conta? <a href="/">Faça login</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

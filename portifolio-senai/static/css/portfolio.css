@@ -1,0 +1,424 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+
+    --corA: rgb(93, 238, 148);
+    --corB:#ffc5c5;
+    --corC: rgb(255, 237, 136);
+    --corD: rgb(227, 114, 255);
+    --corHeader:rgba(0, 64, 255, 0.7);
+    --corMolduraFoto:rgba(0,0,0,0);
+    --corTextoA:#eb2671;
+    --corTextoB:#555;
+    --corTextoC:rgb(0, 117, 172);
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: var(--corB);
+    overflow-x: hidden;
+}
+
+.container {
+    width: 80%;
+    margin: 0 auto;
+}
+
+/* Estilo do Header */
+header {
+    background-color: var(--corHeader);
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap:40px;
+}
+
+header a, footer a {
+    font-family: "Caveat", cursive;
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 25px;
+}
+
+#home {
+    background-color: var(--corA);
+    padding: 20px;
+    padding-top: 120px;
+    padding-bottom: 120px;
+    z-index: 4;
+    position: relative; /* Garante que o z-index funcione corretamente */
+}
+
+#home h1 {
+    font-size: 55px;
+    color: rgba(255, 255, 255, 1);
+}
+
+#home p {
+    font-size: 40px;
+    color: rgba(255, 255, 255, 1);
+}
+
+#home-shape {
+    height: 100px;
+    width: 100%;
+    position: relative; /* Defina a posição relativa para o z-index funcionar */
+}
+
+#home-shape::before {
+    content: "";
+    position: absolute;
+    bottom: 3%;
+    right: -4%;
+    width: 120%;
+    height: 299px;
+    background-color: var(--corA);
+    z-index: 2; /* Coloca o #home-shape abaixo do #home */
+    transform: rotate(9deg);
+}
+
+/* Estilo da seção "Sobre" */
+#sobre {
+    z-index: 1;
+    padding: 120px 70px 50px 70px;
+    background-color: var(--corB);
+    display:flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: start;
+}
+
+#sobre div {
+    flex-basis: 30%;
+    flex-grow: 1;
+}
+
+#sobre div, #sobre .sobre-box {
+    display: flex;
+    justify-content: start;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.img-box {
+    gap: 15px;
+}
+
+#sobre h3 {
+    color: var(--corTextoA);
+    word-spacing: 7px;
+    font-size: 20px;
+}
+
+#sobre h5 {
+    color: var(--corTextoB);
+    font-size: 15px;
+}
+
+.img-box img {
+    width: 300px;
+    height: 300px;
+    border: 3px solid var(--corMolduraFoto);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+#sobre h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: var(--corTextoC);
+}
+
+#sobre p {
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+#sobre-shape {
+    height: 100px;
+    width: 100%;
+    position: relative; /* Defina a posição relativa para o z-index funcionar */
+}
+
+#sobre-shape::before {
+    content: "";
+    position: absolute;
+    bottom: -90%;
+    left: 30%;
+    width: 200px;
+    height: 200px;
+    background-color: var(--corB);
+    z-index: 2; /* Coloca o #home-shape abaixo do #home */
+    transform: rotate(45deg) translate(-50%,50%);
+}
+
+
+#habilidades {
+    padding: 70px 0;
+    text-align: center;
+    background-color: var(--corC);
+}
+
+.habilidades-container h2 {
+    font-size: 30px;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.habilidades-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); /* Cartões menores e responsivos */
+    gap: 20px;
+    justify-items: center; /* Alinha horizontalmente os cartões */
+    align-items: center; /* Alinha verticalmente os cartões */
+}
+
+.habilidade-card {
+    width: 150px; /* Cartões quadrados */
+    height: 150px; /* Mesma altura que a largura para tornar o card quadrado */
+    border: 1px solid rgba(0, 0, 0, 0.2); /* Borda fina */
+    border-radius: 10px;
+    background-color: transparent; /* Sem fundo preenchido */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Sombra leve */
+    transition: transform 0.3s ease;
+    position: relative;
+    text-align: center;
+    padding: 10px;
+}
+
+.habilidade-card:hover {
+    transform: scale(1.05); /* Efeito de aumento ao passar o mouse */
+}
+
+.card-img, .card-img-h {
+    width: 60px; /* Imagem menor */
+    height: 60px; /* Imagem menor */
+    margin-bottom: 15px;
+    object-fit: contain; /* Mantém a proporção da imagem */
+}
+
+.card-content h3 {
+    font-size: 14px; /* Tamanho menor para o título */
+    color: #333;
+    margin: 0;
+}
+
+#hab-shape {
+    height: 100px;
+    width: 100%;
+    position: relative; /* Defina a posição relativa para o z-index funcionar */
+    margin-bottom: 20px;
+}
+
+#hab-shape::before {
+    content: "";
+    position: absolute;
+    bottom: -75%;
+    left: -5;
+    width: 110%;
+    height: 215px;
+    background-color: var(--corC);
+    z-index: 2; /* Coloca o #home-shape abaixo do #home */
+    transform: rotate(-3deg) translate(-1%, 0%);
+}
+/* Estilo da seção "Projetos" */
+#projetos {
+    padding: 50px 0;
+    background-color: var(--corD);
+}
+
+#projetos h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.projetos-container {
+    margin: 50px auto;
+    text-align: center;
+}
+
+.projeto {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.card {
+    width: 500px; /* Cartão mais largo */
+    height: 250px; /* Cartão mais baixo */
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden; /* Para garantir que nada ultrapasse os limites do cartão */
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: scale(1.05); /* Aumenta um pouco o tamanho ao passar o mouse */
+}
+
+.card-img {
+    width: 50%; /* A imagem ocupa 50% do cartão */
+    height: 100%; /* Imagem ocupa toda a altura do cartão */
+    object-fit: cover; /* Faz a imagem cobrir o espaço sem distorcer */
+    float: left; /* Faz com que a imagem fique na parte esquerda do cartão */
+}
+
+.card-content {
+    padding: 15px;
+    height: 100%;
+    background-color: #f7f7f7;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    float: right; /* Coloca o conteúdo à direita da imagem */
+    width: 50%; /* O conteúdo ocupa a outra metade do cartão */
+}
+
+.card h3 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 14px;
+    color: #666;
+}
+
+.projetos-container h2 {
+    font-size: 30px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+#projetos-shape{
+    height: 100px;
+    width: 100%;
+    position: relative; /* Defina a posição relativa para o z-index funcionar */
+    background-color: transparent;
+}
+
+#projetos-shape::before {
+    content: "";
+    position: absolute;
+    bottom: -7%;
+    left: 50%;
+    width: 130%;
+    height: 120px;
+    background-color: var(--corD);
+    z-index: 2; /* Coloca o #home-shape abaixo do #home */
+    transform: translate(-50%, 0%);
+    border-radius: 30%;
+}
+/* Estilo da seção "Contato" */
+#contato {
+    padding: 50px 0;
+    background-color: #fff;
+}
+
+#contato h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+/* Estilo geral do formulário */
+form {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f9f9f9; /* Fundo neutro */
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    transition: transform 0.3s ease-in-out;
+}
+
+form:hover {
+    transform: scale(1.02); /* Leve aumento ao passar o mouse sobre o formulário */
+}
+
+/* Estilo dos labels */
+form label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #333; /* Cor neutra para os labels */
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+}
+
+/* Estilo dos inputs e textarea */
+form input,
+form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc; /* Cor neutra para a borda */
+    border-radius: 5px;
+    font-size: 1rem;
+    background-color: #fff;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efeito ao focar nos campos (rosa) */
+form input:focus,
+form textarea:focus {
+    border-color: #ec407a; /* Rosa quando focado */
+    box-shadow: 0 0 5px rgba(236, 64, 122, 0.8); /* Brilho rosa */
+    outline: none; /* Remove o contorno padrão */
+}
+
+/* Estilo do botão */
+form button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #ec407a, #f06292); /* Gradiente rosa suave */
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+form button:hover {
+    background-color: #f48fb1; /* Cor mais clara de rosa ao passar o mouse */
+    transform: translateY(-3px); /* Levanta o botão ao passar o mouse */
+}
+
+/* Efeito de animação suave em toda a página ao carregar */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+form {
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Estilo do Footer */
+footer {
+    background-color: #333;
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+}

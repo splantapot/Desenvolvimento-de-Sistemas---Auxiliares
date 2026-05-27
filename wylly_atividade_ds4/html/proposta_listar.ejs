@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Propostas</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-box canExpand">
+            <h2>Minhas Propostas</h2>
+
+            <a href="/menu" style="display: block; margin-bottom: 20px;">Voltar</a>
+
+            <% if (propostas.length > 0)  {%>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Título</th>
+                        <th>Descrição</th>
+                        <th>Valor</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% propostas.forEach(function(proposta) { %>
+                        <tr>
+                            <td><%= proposta.titulo %></td>
+                            <td><%= proposta.descricao %></td>
+                            <td>R$ <%= proposta.valor.toFixed(2) %></td>
+                            <td><%= proposta.status_nome %></td>
+                            <td>
+                                <!-- Botão para editar -->
+                                <a href="/proposta/editar/<%= proposta.id %>" class="btn">Editar</a>
+                                
+                                <!-- Botão para excluir -->
+                                <form action="/proposta/excluir/<%= proposta.id %>" method="POST" style="display:inline;">
+                                    <button type="submit" class="btn" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+
+            <% } else { %>
+                <label>Você não possui propostas.</label>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!-- negociacao_editar.ejs -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Negociação</title>
+    <link rel="stylesheet" href="/css/main.css"> <!-- Vínculo com o arquivo de estilos -->
+</head>
+<body>
+    <h1>Editar Negociação</h1>
+    <a href="/negociacoes/listar" style="margin-bottom: 15px; display: block;">Voltar</a>
+    <form action="/negociacao/editar/<%= negociacao.id %>" method="POST">
+        <label for="propostaId">Proposta:</label>
+        <select name="propostaId" id="propostaId" required>
+            <option value="<%= negociacao.proposta_id %>"><%= negociacao.proposta %></option>
+            <% propostas.forEach(function(proposta) { %>
+                <option value="<%= proposta.id %>"><%= proposta.titulo %></option>
+            <% }); %>
+        </select><br><br>
+
+        <label for="clienteId">Cliente:</label>
+        <select name="clienteId" id="clienteId" required>
+            <option value="<%= negociacao.cliente_id %>"><%= negociacao.cliente %></option>
+            <% clientes.forEach(function(cliente) { %>
+                <option value="<%= cliente.id %>"><%= cliente.nome %></option>
+            <% }); %>
+        </select><br><br>
+
+        <label for="descricao">Descrição:</label><br>
+        <textarea name="descricao" id="descricao" rows="4" cols="50" required><%= negociacao.descricao %></textarea><br><br>
+
+        <label for="statusId">Status:</label>
+        <select name="statusId" id="statusId" required>
+            <option value="<%= negociacao.status_id %>"><%= negociacao.status %></option>
+            <% status.forEach(function(s) { %>
+                <option value="<%= s.id %>"><%= s.nome %></option>
+            <% }); %>
+        </select><br><br>
+
+        <button type="submit">Atualizar Negociação</button>
+    </form>
+</body>
+</html>

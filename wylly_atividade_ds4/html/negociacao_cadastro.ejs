@@ -1,0 +1,44 @@
+<!-- negotiacao_cadastro.ejs -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Negociação</title>
+    <link rel="stylesheet" href="/css/main.css"> <!-- Vínculo com o arquivo de estilos -->
+</head>
+<body>
+    <h1>Cadastrar Negociação</h1>
+    <a href="/menu" style="margin-bottom: 15px; display: block;">Voltar</a>
+    <form action="/negociacao/cadastro" method="POST">
+        <label for="propostaId">Proposta:</label>
+        <select name="propostaId" id="propostaId" required>
+            <option value="">Selecione uma proposta</option>
+            <% propostas.forEach(function(proposta) { %>
+                <option value="<%= proposta.id %>"><%= proposta.titulo %></option>
+            <% }); %>
+        </select><br><br>
+
+        <label for="clienteId">Cliente:</label>
+        <select name="clienteId" id="clienteId" required>
+            <option value="">Selecione um cliente</option>
+            <% clientes.forEach(function(cliente) { %>
+                <option value="<%= cliente.id %>"><%= cliente.nome %></option>
+            <% }); %>
+        </select><br><br>
+
+        <label for="descricao">Descrição:</label><br>
+        <textarea name="descricao" id="descricao" rows="4" cols="50" required></textarea><br><br>
+
+        <label for="statusId">Status:</label>
+        <select name="statusId" id="statusId" required>
+            <option value="">Selecione o status</option>
+            <% status.forEach(function(s) { %>
+                <option value="<%= s.id %>"><%= s.nome %></option>
+            <% }); %>
+        </select><br><br>
+
+        <button type="submit">Cadastrar Negociação</button>
+    </form>
+</body>
+</html>

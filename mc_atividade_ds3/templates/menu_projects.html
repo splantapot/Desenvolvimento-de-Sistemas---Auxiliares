@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projetos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h2>Menu de Projetos</h2>
+            <div class="button-group">
+                <button class="toggle-view" onclick="toggleView(event)">Exibir Projetos</button>
+                <button class="logout" onclick="goTo('/logout')">Sair</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Seção de Cadastro de Projetos -->
+            <section id="form-section" class="form-section">
+                <form action="/projects" method="POST">
+                    <label for="nome_projeto">Nome do Projeto</label>
+                    <input type="text" name="nome_projeto" required>
+
+                    <label for="descricao">Descrição</label>
+                    <input type="text" name="descricao" required>
+
+                    <label for="data_inicio">Data de Início</label>
+                    <input type="date" name="data_inicio" required>
+
+                    <label for="data_fim">Data de Término</label>
+                    <input type="date" name="data_fim" required>
+
+                    <input name="status" type="hidden" value="1">
+                    <input name="id_usuario" type="hidden" value="">
+
+                    <input type="submit" value="Cadastrar Projeto" class="submit-button">
+                </form>
+            </section>
+
+            <!-- Seção de Lista de Projetos -->
+            <section id="project-list-section" class="project-list-section" style="display: none;">
+                <h3>Projetos Cadastrados</h3>
+                <div id="project-list">
+                    <!-- Os projetos serão inseridos aqui -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const success = Number(urlParams.get("s"));
+        const changed = Number(urlParams.get("c"));
+        switch (success) {
+            case 1:
+                alert('Projeto cadastrado com sucesso!');
+            break;
+        }
+        switch (changed) {
+            case 1:
+                toggleView();
+            break;
+        }
+
+        const user = JSON.parse('{{ user | tojson }}');
+        const projects = JSON.parse('{{ projects | tojson }}');
+        document.querySelector("[name='id_usuario']").value = user.id; // Configurar o User
+
+        function goTo(url) {
+            window.location.href = url;
+        }
+
+        function generateProjectList(projects = []) {
+            const status = {
+                0: 'Cancelado',
+                1: 'Em andamento',
+                2: 'Concluído'
+            };
+            const div_projectList = document.getElementById('project-list');
+            div_projectList.innerHTML = '';  // Limpa a lista para evitar duplicações
+            projects.forEach(project => {
+                const newCard = document.createElement('div');
+                newCard.className = `project-card s${project.status}`;
+                newCard.innerHTML =
+                `<div>
+                    <label class="project-name">${project.nome_projeto}</label> <br>
+                    <label>${project.descricao}</label> <br>
+                    <label>Início: ${project.data_inicio}</label> / <label>Conclusão: ${project.data_fim}</label> <br>
+                    <label>Status: ${status[project.status]}</label> <br> 
+                    <button class='g' onclick="goTo('/projects/end?id=${project.id}')">Completar</button>
+                    <button class='r' onclick="goTo('/projects/del?id=${project.id}')">Excluir</button>
+                    <button class='b' onclick="goTo('/projects/i?id=${project.id}')">Gerenciar Tarefas</button>
+                </div>`;
+                div_projectList.appendChild(newCard);
+            });
+        }
+
+        // Alterna entre as seções de formulário e lista
+        function toggleView(event = null) {
+            const formSection = document.getElementById('form-section');
+            const projectListSection = document.getElementById('project-list-section');
+
+            if (formSection.style.display === 'none') {
+                formSection.style.display = 'block';
+                projectListSection.style.display = 'none';
+                if (event) {
+                    event.srcElement.innerHTML = 'Exibir Projetos'
+                }
+            } else {
+                formSection.style.display = 'none';
+                projectListSection.style.display = 'block';
+                if (event) {
+                    event.srcElement.innerHTML = 'Cadastrar Projeto'
+                }
+            }
+        }
+
+        // Inicializa a lista de projetos quando a página é carregada
+        window.onload = () => {
+            generateProjectList(projects);
+        }
+    </script>
+</body>
+</html>

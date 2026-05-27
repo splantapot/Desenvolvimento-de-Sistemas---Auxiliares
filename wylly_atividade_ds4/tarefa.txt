@@ -1,0 +1,25 @@
+WYLLY YAN DE MOURA EVANGELISTA
+
+CONTEXTUALIZAÇÃO
+A falta de um sistema para gerenciar propostas comerciais pode resultar em perda 
+de oportunidades e desorganização nas negociações. Muitas empresas ainda 
+utilizam métodos manuais, o que dificulta o acompanhamento do status das 
+propostas.
+
+DESAFIO
+Desenvolver um sistema web que permita aos vendedores se autenticar, registrar, 
+visualizar e excluir propostas, além de gerenciar o status das negociações.
+
+1. Diagrama de caso de uso.
+2. Diagrama entidade relacionamento (DER).
+3. Script de criação e população do banco de dados.
+4. Tela de autenticação de usuários (login).
+5. Tela principal do vendedor.
+6. Cadastro de proposta.
+7. Listar propostas enviadas.
+8. Exclusão de proposta.
+9. Tela de gerenciamento de negociações.
+10. Listar status das propostas.
+11. Cadastro de clientes.
+12. Sair do sistema (logout).
+13. Lista de requisitos de infraestrutura.

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Proposta</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-box">
+            <h2>Cadastrar Cliente</h2>
+            <form action="/cliente/cadastro" method="POST">
+                <div class="textbox">
+                    <label for="nome">Nome:</label>
+                    <input type="text" name="nome" required />
+                </div>
+                <div class="textbox">
+                    <label for="email">Email:</label>
+                    <input type="email" name="email" required />
+                </div>
+                <div class="textbox">
+                    <label for="telefone">Telefone:</label>
+                    <input type="text" name="telefone" required />
+                </div>
+                <div class="textbox">
+                    <label for="endereco">Endereço:</label>
+                    <input type="text" name="endereco" required />
+                </div>
+                <button type="submit" class="btn">Cadastrar</button>
+            </form>
+            <a href="/menu">Voltar</a>
+        </div>
+    </div>
+</body>
+</html>

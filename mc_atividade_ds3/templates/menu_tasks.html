@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarefas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h2>Menu de Tarefas</h2>
+            <div class="button-group">
+                <button class="logout" onclick="goTo('/logout')">Sair</button>
+                <button class="back" onclick="goTo('/projects')">Voltar</button>
+            </div>
+        </header>
+
+        <main>
+            <section class="form-section">
+                <form action="/tasks" method="POST">
+                    <label for="descricao">Descrição</label>
+                    <input type="text" name="descricao" required>
+
+                    <label for="data_limite">Data Limite</label>
+                    <input type="date" name="data_limite" required>
+
+                    <input name="status" type="hidden" value="1">
+                    <input name="id_projeto" type="hidden" value="{{ id_projeto }}">
+
+                    <input type="submit" value="Cadastrar Tarefa" class="submit-button">
+                </form>
+            </section>
+
+            <section class="task-list-section">
+                <h3>Tarefas Cadastradas</h3>
+                <div id="tarefas-list">
+                    <!-- Os cartões de tarefa serão inseridos aqui -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const success = Number(urlParams.get("s"));
+        switch (success) {
+            case 1:
+                alert('Tarefa cadastrada com sucesso!');
+            break;
+        }
+
+        const user = JSON.parse('{{ user | tojson }}');
+        const tarefas = JSON.parse('{{ tarefas | tojson }}');
+        const id_projeto = JSON.parse('{{ id_projeto | tojson }}');
+        document.querySelector("[name='id_projeto']").value = id_projeto; // Configurar o Projeto
+
+        function goTo(url) {
+            window.location.href = url;
+        }
+
+        function generateTaskList(tarefas = []) {
+            const status = {
+                0: 'Cancelado',
+                1: 'Em andamento',
+                2: 'Concluído'
+            }
+            const div_tarefasList = document.getElementById('tarefas-list');
+            tarefas.forEach(tarefa => {
+                const newCard = document.createElement('div');
+                newCard.className = `task-card s${tarefa.status}`;
+                newCard.innerHTML =
+                `<div>
+                    <label>Descrição: ${tarefa.descricao}</label> <br>
+                    <label>Data de Término: ${tarefa.data_limite}</label> <br>
+                    <label>Status: ${status[tarefa.status]}</label> <br> 
+                    <button class='g' onclick="goTo('/tasks/end?id=${tarefa.id}')">Completar</button>
+                    <button class='r' onclick="goTo('/tasks/del?id=${tarefa.id}')">Excluir</button>
+                </div>`;
+                div_tarefasList.appendChild(newCard);
+            });
+        }
+
+        window.onload = () => {
+            generateTaskList(tarefas);
+        }
+    </script>
+</body>
+</html>

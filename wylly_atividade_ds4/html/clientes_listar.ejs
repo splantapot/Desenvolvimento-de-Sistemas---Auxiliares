@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Propostas</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-box canExpand">
+            <h2>Lista de Clientes</h2>
+            <a href="/menu" style="margin-bottom: 15px; display: block;">Voltar</a>
+            <% if (clientes.length <= 0) { %>
+                <label>Você não possui clientes cadastrados.</label>
+            <% } else {%>
+                <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Email</th>
+                        <th>Telefone</th>
+                        <th>Endereço</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% clientes.forEach(cliente => { %>
+                        <tr>
+                            <td><%= cliente.id %></td>
+                            <td><%= cliente.nome %></td>
+                            <td><%= cliente.email %></td>
+                            <td><%= cliente.telefone %></td>
+                            <td><%= cliente.endereco %></td>
+                            <td>
+                                <a href="/cliente/editar/<%= cliente.id %>" class="btn">Editar</a>
+                                <form action="/cliente/excluir/<%= cliente.id %>" method="POST" style="display:inline;">
+                                    <button type="submit">Excluir</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+                </table>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

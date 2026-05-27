@@ -1,0 +1,110 @@
+    <script>
+        const urlParam = new URLSearchParams(window.location.search);
+        const error = Number(urlParam.get('e'))
+        const success = Number(urlParam.get("s"));
+        switch (error) {
+            case 1:
+                alert('Credenciais inválidas!');
+            break;  
+        }
+        switch (success) {
+            case 1:
+                alert('Usuário cadastrado com sucesso!');
+            break;  
+        }
+
+        const usuario = JSON.parse('<%- JSON.stringify(usuario) %>') || null;
+        
+        if (usuario) {
+            showSection('dashboard'); //login
+        }
+        
+        // Array para armazenar transações
+        const transacoes = [];
+
+        function showSection(sectionId) {
+            document.querySelectorAll('section').forEach(section => section.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+
+            if (sectionId === 'login') {
+                document.querySelector('nav').style.display = 'none';
+            } else {
+                document.querySelector('nav').style.display = 'flex';
+            }
+        }
+
+        // function login() {
+        //     const username = document.getElementById("username").value;
+        //     const password = document.getElementById("password").value;
+        //     if (username && password) {
+        //         alert("Login bem-sucedido!");
+        //         showSection('dashboard');
+        //     } else {
+        //         alert("Por favor, preencha os campos de login.");
+        //     }
+        // }
+
+        function logout() {
+            alert("Você saiu do sistema!");
+            showSection('login');
+        }
+
+        function salvarTransacao(event) {
+            event.preventDefault();
+            const descricao = document.getElementById("descricao").value;
+            const valor = parseFloat(document.getElementById("valor").value);
+            const data = document.getElementById("data").value;
+            const categoria = document.getElementById("categoria").value;
+
+            if (descricao && valor && data && categoria) {
+                transacoes.push({ descricao, valor, data, categoria });
+                const table = document.querySelector("#listarTransacoes tbody");
+                const row = table.insertRow();
+                row.innerHTML = `<td>${descricao}</td><td>${valor.toFixed(2)}</td><td>${data}</td><td>${categoria}</td><td><a href="#" onclick="editarTransacao(this)">Editar</a> | <a href="#" onclick="excluirTransacao(this)">Excluir</a></td>`;
+                alert("Transação adicionada com sucesso!");
+                showSection('listarTransacoes');
+            } else {
+                alert("Por favor, preencha todos os campos.");
+            }
+        }
+
+        function gerarRelatorio() {
+            const periodo = document.getElementById("periodo").value;
+            const relatorioTabela = document.getElementById("relatorioTabela");
+            relatorioTabela.innerHTML = ""; // Limpa a tabela
+
+            if (transacoes.length > 0) {
+                transacoes.forEach(transacao => {
+                    const row = relatorioTabela.insertRow();
+                    row.innerHTML = `<td>${transacao.descricao}</td><td>${transacao.valor.toFixed(2)}</td><td>${transacao.data}</td><td>${transacao.categoria}</td>`;
+                });
+                document.getElementById("relatorioPeriodo").innerText = `Relatório para o período: ${periodo}`;
+                alert(`Relatório gerado com sucesso para o período: ${periodo}!`);
+            } else {
+                alert("Nenhuma transação disponível para o relatório.");
+            }
+            showSection('relatorios');
+        }
+
+        function editarTransacao(element) {
+            const row = element.closest('tr');
+            const descricao = row.cells[0].textContent;
+            const valor = row.cells[1].textContent;
+            const data = row.cells[2].textContent;
+            const categoria = row.cells[3].textContent;
+
+            document.getElementById("descricao").value = descricao;
+            document.getElementById("valor").value = valor;
+            document.getElementById("data").value = data;
+            document.getElementById("categoria").value = categoria;
+
+            row.remove();
+            showSection('cadastroTransacao');
+        }
+
+        function excluirTransacao(element) {
+            const row = element.closest('tr');
+            row.remove();
+            alert("Transação excluída com sucesso!");
+        }
+    </script>

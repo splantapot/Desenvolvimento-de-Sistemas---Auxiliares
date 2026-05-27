@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Proposta</title>
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-box canExpand">
+            <a href="/propostas/listar">Voltar</a>
+            <h2>Editar Cliente</h2>
+            <form action="/cliente/editar/<%= cliente.id %>" method="POST">
+                <div class="textbox">
+                    <label for="nome">Nome:</label>
+                    <input type="text" name="nome" value="<%= cliente.nome %>" required />
+                </div>
+                <div class="textbox">
+                    <label for="email">Email:</label>
+                    <input type="email" name="email" value="<%= cliente.email %>" required />
+                </div>
+                <div class="textbox">
+                    <label for="telefone">Telefone:</label>
+                    <input type="text" name="telefone" value="<%= cliente.telefone %>" required />
+                </div>
+                <div class="textbox">
+                    <label for="endereco">Endereço:</label>
+                    <input type="text" name="endereco" value="<%= cliente.endereco %>" required />
+                </div>
+                <button type="submit" class="btn">Salvar</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

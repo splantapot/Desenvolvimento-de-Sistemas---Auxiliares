@@ -1,0 +1,267 @@
+/* Resetando margens e paddings padrões */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Definindo a fonte global */
+body {
+    font-family: 'Arial', sans-serif;
+    background: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 20px;
+}
+
+/* Container para login, formulário e menu */
+.login-container, .form-container, .menu-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+/* Caixa de login, formulário e menu */
+.login-box, .form-box, .menu-box {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 350px;
+    text-align: center;
+}
+
+/* Estilo do título */
+.login-box h2, .form-box h2, .menu-box h2 {
+    margin-bottom: 20px;
+    font-size: 24px;
+    color: #333;
+}
+
+/* Estilo das caixas de input */
+.textbox {
+    margin: 15px 0;
+}
+
+.textbox input, .textbox textarea {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+}
+
+.textbox input:focus, .textbox textarea:focus {
+    border-color: #4CAF50;
+}
+
+/* Estilo das caixas de texto */
+textarea {
+    resize: vertical;
+    height: 150px;
+}
+
+/* Estilo dos botões */
+.btn {
+    width: 100%;
+    padding: 10px;
+    background-color: #4CAF50;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #45a049;
+}
+
+/* Menu Container */
+.menu-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Caixa do menu */
+.menu-box {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+/* Opções do menu */
+.menu-options {
+    margin-bottom: 30px;
+}
+
+.menu-options a {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    background-color: #4CAF50;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    border-radius: 5px;
+    text-align: center;
+    transition: background-color 0.3s;
+}
+
+.menu-options a:hover {
+    background-color: #45a049;
+}
+
+/* Estilo do botão de logout */
+.logout-btn {
+    background-color: #f44336; /* Cor vermelha para logout */
+}
+
+.logout-btn:hover {
+    background-color: #e53935;
+}
+
+/* Estilo da tabela de propostas */
+table {
+    width: 600px;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+table th, table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+table th {
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+table tr:hover {
+    background-color: #f9f9f9;
+}
+
+/* Estilo das células da tabela */
+td {
+    font-size: 14px;
+    color: #555;
+}
+
+/* Botões de ação (editar, excluir) */
+.btn {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+    width: 50%;
+}
+
+.btn:hover {
+    background-color: #45a049;
+}
+
+/* Estilo do botão de excluir */
+form button {
+    background-color: #f44336;
+    color: white;
+    border-radius: 5px;
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+form button:hover {
+    background-color: #e53935;
+}
+
+/* Estilo da confirmação de exclusão */
+form button:active {
+    background-color: #d32f2f;
+}
+/* Estilo do footer com link para cadastro/login */
+.footer {
+    margin-top: 20px;
+}
+
+.footer p {
+    font-size: 14px;
+    color: #555;
+}
+
+.footer a {
+    color: #4CAF50;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+
+/* Melhorando a aparência dos botões */
+.btn {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #45a049;
+}
+
+form button {
+    background-color: #f44336;
+    color: white;
+    border-radius: 5px;
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+form button:hover {
+    background-color: #e53935;
+}
+
+form button:active {
+    background-color: #d32f2f;
+}
+
+td button, td a {
+    display: inline-block;
+    margin-right: 10px; /* Espaçamento entre os botões */
+    margin: 2px;
+    text-align: center;
+}
+
+.canExpand {
+    max-width: 1500px;
+}
